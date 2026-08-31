@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Member",
+      "description": "Mess member profile and details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 100 },
+        "room": { "type": "string", "maxLength": 50 },
+        "phone": { "type": "string", "maxLength": 25 },
+        "avatarColor": { "type": "string", "maxLength": 50 },
+        "initial": { "type": "string", "maxLength": 5 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "joinedDate": { "type": "string", "maxLength": 30 },
+        "password": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "name", "room", "phone", "status"]
+    },
+    "ExpenseItem": {
+      "title": "ExpenseItem",
+      "description": "Market and mess grocery expenses",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "date": { "type": "string", "maxLength": 30 },
+        "buyerId": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 200 },
+        "amount": { "type": "number" },
+        "category": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "date", "description", "amount"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Deposits and payments by mess members",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "date": { "type": "string", "maxLength": 30 },
+        "memberId": { "type": "string", "maxLength": 64 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "maxLength": 30 },
+        "note": { "type": "string", "maxLength": 150 },
+        "status": { "type": "string", "maxLength": 30 }
+      },
+      "required": ["id", "date", "memberId", "amount", "method", "status"]
+    },
+    "DailyMealRecord": {
+      "title": "DailyMealRecord",
+      "description": "Daily morning and lunch meal entries per member",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "date": { "type": "string", "maxLength": 30 },
+        "memberId": { "type": "string", "maxLength": 64 },
+        "morning": { "type": "number" },
+        "lunch": { "type": "number" },
+        "dinner": { "type": "number" }
+      },
+      "required": ["id", "date", "memberId", "morning", "lunch"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Live real-time messaging between members and admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "senderId": { "type": "string", "maxLength": 64 },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "senderRole": { "type": "string", "enum": ["admin", "member"] },
+        "senderBp": { "type": "string", "maxLength": 50 },
+        "text": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "number" },
+        "type": { "type": "string", "enum": ["text", "announcement", "meal_request", "expense_alert"] }
+      },
+      "required": ["id", "senderId", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "MessSettings": {
+      "title": "MessSettings",
+      "description": "Global mess configurations and manager info",
+      "type": "object",
+      "properties": {
+        "messName": { "type": "string", "maxLength": 100 },
+        "subtitle": { "type": "string", "maxLength": 150 },
+        "currentMonth": { "type": "string", "maxLength": 50 },
+        "managerName": { "type": "string", "maxLength": 100 },
+        "managerPhone": { "type": "string", "maxLength": 30 },
+        "adminBpNumber": { "type": "string", "maxLength": 50 },
+        "adminPassword": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["messName", "managerName", "managerPhone"]
+    }
+  },
+  "firestore": {
+    "/members/{memberId}": {
+      "schema": "Member",
+      "description": "Registered mess members"
+    },
+    "/expenses/{expenseId}": {
+      "schema": "ExpenseItem",
+      "description": "Market expense records"
+    },
+    "/payments/{paymentId}": {
+      "schema": "PaymentRecord",
+      "description": "Deposit & payment records"
+    },
+    "/daily_meals/{mealId}": {
+      "schema": "DailyMealRecord",
+      "description": "Daily meal records"
+    },
+    "/chats/{chatId}": {
+      "schema": "ChatMessage",
+      "description": "Live real-time mess group chat messages"
+    },
+    "/settings/{settingId}": {
+      "schema": "MessSettings",
+      "description": "Global mess configuration"
+    }
+  }
+}

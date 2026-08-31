@@ -1,0 +1,7 @@
+{
+  "name": "আমাদের মেস - মেস ম্যানেজমেন্ট সিস্টেম",
+  "description": "ব্যাচেলর এবং হোস্টেল মেসের মিল, বাজার খরচ, পেমেন্ট এবং হিসাব ম্যানেজমেন্টের আধুনিক ও নির্ভুল প্ল্যাটফর্ম।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
